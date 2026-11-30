@@ -9,7 +9,7 @@ class ProfileScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
         title: const Text(
-          'Profil Mahasiswa TRPL',
+          'Profil Mahasiswa TRPL 2D',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         backgroundColor: const Color(0xFF0284C7),
