@@ -7,7 +7,7 @@ class PenyimpananAmanPlatform implements PenyimpananAman {
   final FlutterSecureStorage _penyimpanan;
 
   PenyimpananAmanPlatform({FlutterSecureStorage? penyimpanan})
-      : _penyimpanan = penyimpanan ?? FlutterSecureStorage();
+      : _penyimpanan = penyimpanan ?? const FlutterSecureStorage();
 
   @override
   Future<void> tulis(String kunci, String nilai) =>

@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // Sesuaikan path import ini dengan struktur folder proyek Anda
-import '../lib/modul_06/screens/login_screen.dart';
-import '../lib/modul_06/services/auth_api.dart';
-import '../lib/modul_06/services/sesi_memori.dart';
+import 'package:poliwangi_mobile_starter/modul_06/screens/login_screen.dart';
+import 'package:poliwangi_mobile_starter/modul_06/services/auth_api.dart';
+import 'package:poliwangi_mobile_starter/modul_06/services/sesi_memori.dart';
 
 void main() {
   testWidgets('Kasus Uji A4: Tekan Masuk dua kali cepat selama proses login', (WidgetTester tester) async {
     // 1. Arrange (Persiapan)
-    final AuthApi authApi = const AuthApi(tunda: Duration(milliseconds: 600));
+    const AuthApi authApi = AuthApi(tunda: Duration(milliseconds: 600));
     
     // Reset penghitung menggunakan nama method yang sesuai dari AuthApi Anda
     AuthApi.resetCallCount();
