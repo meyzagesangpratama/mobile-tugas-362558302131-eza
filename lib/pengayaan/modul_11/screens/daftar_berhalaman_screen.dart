@@ -21,8 +21,7 @@ class _DaftarBerhalamanScreenState extends State<DaftarBerhalamanScreen> {
   }
 
   void _onScroll() {
-    if (_scrollController.position.pixels >=
-        _scrollController.position.maxScrollExtent - 200) {
+    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 200) {
       _pengendali.muatBerikutnya();
     }
   }
@@ -64,9 +63,7 @@ class _DaftarBerhalamanScreenState extends State<DaftarBerhalamanScreen> {
                   leading: CircleAvatar(child: Text('${tugas.nomor}')),
                   title: Text(tugas.judul),
                   subtitle: Text(tugas.mataKuliah),
-                  trailing: Text(tugas.status == StatusTugas.selesai
-                      ? 'Selesai'
-                      : 'Aktif'),
+                  trailing: Text(tugas.status == StatusTugas.selesai ? 'Selesai' : 'Aktif'),
                 ),
               );
             },

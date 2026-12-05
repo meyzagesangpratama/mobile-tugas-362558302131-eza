@@ -8,8 +8,7 @@ class Modul11PengayaanApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Modul 11 Pengayaan — Pagination',
-      theme: ThemeData(
-          colorSchemeSeed: const Color(0xFF0E7490), useMaterial3: true),
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF0E7490), useMaterial3: true),
       home: const DaftarBerhalamanScreen(),
     );
   }

@@ -14,8 +14,7 @@ class KartuTugasPerforma extends StatelessWidget {
           leading: const CircleAvatar(child: Icon(Icons.assignment_outlined)),
           title: Text(tugas.judul),
           subtitle: Text(tugas.mataKuliah),
-          trailing:
-              Text(tugas.status == StatusTugas.selesai ? 'Selesai' : 'Aktif'),
+          trailing: Text(tugas.status == StatusTugas.selesai ? 'Selesai' : 'Aktif'),
         ),
       );
 }

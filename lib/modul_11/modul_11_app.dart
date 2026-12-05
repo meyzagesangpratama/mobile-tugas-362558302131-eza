@@ -7,8 +7,7 @@ class Modul11App extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
         title: 'Modul 11 — Optimasi Daftar Tugas',
-        theme: ThemeData(
-            colorSchemeSeed: const Color(0xFF0E7490), useMaterial3: true),
+        theme: ThemeData(colorSchemeSeed: const Color(0xFF0E7490), useMaterial3: true),
         home: const DaftarTugasPerformaScreen(),
       );
 }

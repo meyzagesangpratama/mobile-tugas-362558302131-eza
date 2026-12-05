@@ -7,8 +7,7 @@ class TugasPerforma {
   final String mataKuliah;
   final StatusTugas status;
 
-  TugasPerforma(
-      {required this.nomor, required this.mataKuliah, required this.status});
+  TugasPerforma({required this.nomor, required this.mataKuliah, required this.status});
 
   String get judul => 'Tugas praktikum ${nomor.toString().padLeft(4, '0')}';
 }
@@ -31,16 +30,12 @@ class SumberTugasBerhalaman {
     return List.generate(ukuranHalaman, (index) {
       int nomorTugas = mulai + index + 1;
       if (nomorTugas > totalTugasDiServer) return null;
-
+      
       return TugasPerforma(
         nomor: nomorTugas,
         mataKuliah: const [
-          'Pemrograman Mobile',
-          'Basis Data',
-          'Jaringan Komputer',
-          'Rekayasa Perangkat Lunak',
-          'Sistem Operasi',
-          'Kecerdasan Buatan',
+          'Pemrograman Mobile', 'Basis Data', 'Jaringan Komputer',
+          'Rekayasa Perangkat Lunak', 'Sistem Operasi', 'Kecerdasan Buatan',
         ][(nomorTugas - 1) % 6],
         status: nomorTugas % 4 == 0 ? StatusTugas.selesai : StatusTugas.aktif,
       );

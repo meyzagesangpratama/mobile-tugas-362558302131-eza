@@ -8,13 +8,12 @@ class DaftarTugasPerformaScreen extends StatefulWidget {
   const DaftarTugasPerformaScreen({super.key});
 
   @override
-  State<DaftarTugasPerformaScreen> createState() =>
-      _DaftarTugasPerformaScreenState();
+  State<DaftarTugasPerformaScreen> createState() => _DaftarTugasPerformaScreenState();
 }
 
 class _DaftarTugasPerformaScreenState extends State<DaftarTugasPerformaScreen> {
   final TextEditingController _pencarian = TextEditingController();
-
+  
   // State penyimpan hasil
   List<TugasPerforma> _hasil = [];
   StatusTugas? _filter;
@@ -87,8 +86,7 @@ class _DaftarTugasPerformaScreenState extends State<DaftarTugasPerformaScreen> {
                 : ListView.builder(
                     key: const ValueKey('task-list'),
                     itemCount: _hasil.length,
-                    itemBuilder: (context, index) =>
-                        KartuTugasPerforma(tugas: _hasil[index]),
+                    itemBuilder: (context, index) => KartuTugasPerforma(tugas: _hasil[index]),
                   ),
           ),
         ],

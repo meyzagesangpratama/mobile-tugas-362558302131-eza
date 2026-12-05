@@ -25,8 +25,7 @@ class PengendaliHalaman extends ChangeNotifier {
     _sedangMemuat = true;
     notifyListeners();
 
-    final dataBaru =
-        await SumberTugasBerhalaman.ambilHalaman(_halamanSaatIni + 1);
+    final dataBaru = await SumberTugasBerhalaman.ambilHalaman(_halamanSaatIni + 1);
 
     if (dataBaru.isEmpty) {
       _dataHabis = true;
