@@ -17,7 +17,6 @@ class ProfileScreen extends StatelessWidget {
         centerTitle: true,
       ),
       body: Center(
-        // ScrollView dipakai agar UI tetap aman saat keyboard muncul atau layar landscape
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24.0),
           child: Column(
