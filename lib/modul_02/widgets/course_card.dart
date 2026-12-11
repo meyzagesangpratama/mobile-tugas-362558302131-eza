@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../models/course.dart';
+import '../models/Tugas.dart';
 
 class CourseCard extends StatelessWidget {
   final Course course;

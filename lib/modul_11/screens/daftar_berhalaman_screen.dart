@@ -11,17 +11,18 @@ class DaftarBerhalamanScreen extends StatefulWidget {
 
 class _DaftarBerhalamanScreenState extends State<DaftarBerhalamanScreen> {
   final ScrollController _scrollController = ScrollController();
-  final PengendaliHalaman _pengendali = PengendaliHalaman();
+  late final PengendaliHalaman _pengendali;
 
   @override
   void initState() {
     super.initState();
-    _pengendali.muatAwal(); // Load data pertama
+    _pengendali = PengendaliHalaman(SumberTugasSimulasi())..muatBerikutnya();
     _scrollController.addListener(_onScroll);
   }
 
   void _onScroll() {
-    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 200) {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 200) {
       _pengendali.muatBerikutnya();
     }
   }
@@ -40,14 +41,28 @@ class _DaftarBerhalamanScreenState extends State<DaftarBerhalamanScreen> {
       body: ListenableBuilder(
         listenable: _pengendali,
         builder: (context, child) {
-          final list = _pengendali.daftarTugas;
-          if (list.isEmpty && _pengendali.sedangMemuat) {
+          final list = _pengendali.item;
+          if (list.isEmpty && _pengendali.memuat) {
             return const Center(child: CircularProgressIndicator());
+          }
+          if (list.isEmpty && _pengendali.galat != null) {
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(_pengendali.galat!),
+                  TextButton(
+                    onPressed: _pengendali.muatBerikutnya,
+                    child: const Text('Coba lagi'),
+                  ),
+                ],
+              ),
+            );
           }
 
           return ListView.builder(
             controller: _scrollController,
-            itemCount: list.length + (_pengendali.dataHabis ? 0 : 1),
+            itemCount: list.length + (_pengendali.adaBerikutnya ? 1 : 0),
             itemBuilder: (context, index) {
               if (index == list.length) {
                 return const Padding(
@@ -63,7 +78,7 @@ class _DaftarBerhalamanScreenState extends State<DaftarBerhalamanScreen> {
                   leading: CircleAvatar(child: Text('${tugas.nomor}')),
                   title: Text(tugas.judul),
                   subtitle: Text(tugas.mataKuliah),
-                  trailing: Text(tugas.status == StatusTugas.selesai ? 'Selesai' : 'Aktif'),
+                  trailing: Text(tugas.selesai ? 'Selesai' : 'Aktif'),
                 ),
               );
             },

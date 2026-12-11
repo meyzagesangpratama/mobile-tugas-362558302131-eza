@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'models/course.dart';
+import 'models/Tugas.dart';
 import 'widgets/course_card.dart';
 import 'widgets/header_banner.dart';
 
